@@ -73,7 +73,8 @@ header nav{display:flex;gap:26px}header nav a{color:var(--ink);text-decoration:n
 .stage ul{list-style:none;margin:0;padding:112px 10px 20px 22px;display:grid;align-content:start;gap:15px;font-weight:600;line-height:1.15}
 .stage li{display:flex;align-items:center;gap:11px}.stage li svg{width:46px;height:46px;border-radius:50%;background:#fff;padding:9px;stroke:var(--c);flex:none;fill:none;stroke-width:1.7;stroke-linecap:round}
 .tag{position:absolute;left:18px;top:24px;background:var(--c);color:#fff;font-weight:800;font-size:23px;line-height:1;font-stretch:84%;padding:12px 15px 10px;border-radius:8px;transform:rotate(-5deg);z-index:1}
-#main{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#rail{grid-column:2;height:100%;min-height:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}#rail::-webkit-scrollbar{display:none}#rail img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 30%;scroll-snap-align:start;scroll-snap-stop:always}#rail .ct{object-fit:contain}.stage{grid-template-rows:minmax(0,1fr)}.stage ul{pointer-events:none;grid-column:1;grid-row:1}#rail{grid-row:1}
+.ar{position:absolute;top:50%;right:12px;width:46px;height:46px;margin-top:-23px;border:0;border-radius:50%;background:#fff;color:var(--c);font-size:30px;line-height:1;box-shadow:0 2px 8px #7d003330}#pv1{right:auto;left:212px}.ar:disabled{visibility:hidden}#cnt{position:absolute;right:12px;bottom:12px;background:#fff;border-radius:99px;padding:4px 12px 2px;font-size:14px;font-weight:600}
 .th{display:flex;gap:9px;margin-top:10px;overflow-x:auto;padding:3px}.th button{flex:0 0 76px;height:90px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:var(--b)}.th img{width:100%;height:100%;object-fit:cover}.th button[aria-pressed=true]{border-color:var(--c)}
 .p{display:grid;gap:18px;padding-top:8px}.p .lead{font-size:18px;color:var(--soft)}
 .pr{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.pr b{font-size:42px;line-height:1;font-weight:800;font-stretch:84%;color:var(--c)}.pr s{font-size:21px;color:var(--soft)}.pr i{font-style:normal;font-weight:700;background:var(--c);color:#fff;border-radius:7px;padding:5px 11px 3px}
@@ -86,7 +87,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 #pair{width:100%;text-align:left;border:2px dashed var(--c);border-radius:12px;background:var(--b);padding:13px 16px;line-height:1.3}#pair b{display:block;font-size:19px;color:var(--c)}
 .cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px;font-weight:500;line-height:1.2;padding-top:16px;border-top:1px solid var(--line)}.tr div{display:flex;gap:9px;align-items:center}.tr svg{width:30px;height:30px;color:var(--c)}
-@media(max-width:820px){#buy{padding-top:0}#buy .w{width:100%;grid-template-columns:minmax(0,1fr)}.stage{border-radius:0;height:76vw;max-height:420px;min-height:0;display:block}.stage.alt #main{object-fit:contain}.stage.alt ul,.stage.alt .tag{display:none}.stage ul{position:absolute;left:0;bottom:0;padding:0 0 10px 12px;gap:5px;font-size:14px;max-width:104px}.stage li{gap:7px}.stage li svg{width:30px;height:30px;padding:6px}#main{object-position:50% 0}.stage.alt #main{object-position:50% 50%}.tag{left:12px;top:18px;font-size:19px}.th{padding-inline:18px}.p{padding:0 18px}.th button{flex-basis:64px;height:76px}.cta .btn{padding-inline:8px;font-size:18px}.tr{font-size:14px}.tr div{display:grid;justify-items:center;text-align:center}}
+@media(max-width:820px){#buy{padding-top:0}#buy .w{width:100%;grid-template-columns:minmax(0,1fr)}.stage{border-radius:0;height:auto;aspect-ratio:1000/1242;max-height:800px;min-height:0;display:block}.stage.alt ul,.stage.alt .tag{display:none}.stage ul{position:absolute;left:0;bottom:0;padding:0 0 16px 12px;gap:10px;font-size:14px;max-width:104px}.stage li{gap:7px}.stage li svg{width:36px;height:36px;padding:7px}#rail{position:absolute;inset:0}#rail img{object-fit:contain;object-position:50% 50%}.stage ul,.stage .tag{z-index:1;pointer-events:none}.ar{display:none}.tag{left:12px;top:18px;font-size:19px}.th{padding-inline:18px}.p{padding:0 18px}.th button{flex-basis:64px;height:76px}.cta .btn{padding-inline:8px;font-size:18px}.tr{font-size:14px}.tr div{display:grid;justify-items:center;text-align:center}}
 </style>
 <section id="buy"><div class="w">
  <div><div class="stage"><div class="tag">Full body<br>shaper</div><ul>
@@ -94,10 +95,9 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
   <li><svg viewBox="0 0 24 24"><path d="M6 3c0 5 3 6 3 9s-3 4-3 9M18 3c0 5-3 6-3 9s3 4 3 9"/></svg>Waist shaping</li>
   <li><svg viewBox="0 0 24 24"><path d="M5 4h14M7 4c0 7-1 10-1 16M17 4c0 7 1 10 1 16M12 7v10"/></svg>Smooth back</li>
   <li><svg viewBox="0 0 24 24"><path d="M7 3c0 4-4 5-4 10s4 7 9 5c5 2 9 0 9-5s-4-6-4-10M12 13v5"/></svg>Hip shape</li>
-  <li><svg viewBox="0 0 24 24"><path d="M5 3h14l-1 17h-5l-1-9-1 9H6zM6 16h5M13 16h5"/></svg>Smooth thighs</li></ul><img id="main" data-pic="skin-1" alt="" fetchpriority="high"></div><div class="th" id="th"></div></div>
+  <li><svg viewBox="0 0 24 24"><path d="M5 3h14l-1 17h-5l-1-9-1 9H6zM6 16h5M13 16h5"/></svg>Smooth thighs</li></ul><div id="rail" tabindex="0" role="group" aria-label="Photos, swipe karein"></div><button type="button" class="ar" id="pv1" aria-label="Pichli photo">‹</button><button type="button" class="ar" id="nx1" aria-label="Agli photo">›</button><span id="cnt"></span></div><div class="th" id="th"></div></div>
  <div class="p"><div><h1>Full body shaper, open bust ke saath</h1></div>
   <div class="pr"><b data-t="price"></b><s data-t="old"></s><i data-t="off"></i></div>
-  <p class="lead">Kandhon se thighs tak ek hi stretch wali layer, har kapre ke neeche smooth shape. Apni bra ke saath pehnein.</p>
   <fieldset><legend>Color: <span id="cname"></span></legend><div class="op" id="cols"></div></fieldset>
   <fieldset><legend>Size: <span id="sname">apna size chunein</span></legend><div class="op" id="sizes"></div><p class="er" id="serr" role="alert"></p><a class="sg" href="#size">Mera size kaunsa hai?</a></fieldset>
   <div class="qt">Kitne piece <div class="q"><button type="button" id="less" aria-label="One less">−</button><output id="qty">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
@@ -114,7 +114,7 @@ dl{margin:22px 0 0}dl div{padding:15px 0;border-top:1px solid var(--line)}dt{fon
 @media(max-width:820px){#benefits .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="band"><h2>Har kapre ke neeche smooth look</h2><p>Shaadi ka jora ho, abaya, kurti ya jeans, shape saaf aur barabar lagti hai.</p></section>
-<section id="benefits" class="sec"><div class="w"><div class="fig"><img data-pic="skin-2" alt="Woman wearing the skin colour body shaper" loading="lazy"></div><div><h2>Ye aap ke liye kya karta hai</h2><dl>
+<section id="benefits" class="sec"><div class="w"><div class="fig"><img data-pic="skin-2" alt="Woman wearing the skin colour body shaper" loading="lazy"></div><div><h2>Ye aap ke liye kya karta hai</h2><p style="margin-top:12px;font-size:18px">Kandhon se thighs tak ek hi stretch wali layer, har kapre ke neeche smooth shape. Apni bra ke saath pehnein.</p><dl>
  <div><dt>Tummy control</dt><dd>Ribbed panel pait ko andar rakhta hai, saamne se flat lagta hai.</dd></div>
  <div><dt>Waist shaping</dt><dd>Kamar par fabric zyada firm hai, pehne hue kamar slim dikhti hai.</dd></div>
  <div><dt>Smooth back</dt><dd>Poori back cover hoti hai, bra ke aas paas ubhaar kam dikhta hai.</dd></div>
@@ -189,10 +189,20 @@ dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100%);max-width:none
 .ln{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ln img{width:64px;height:76px;object-fit:cover;border-radius:8px}.ln .q{width:max-content;margin-top:5px}.ln .q button{width:44px;height:40px}.ln .rm{border:0;background:none;text-decoration:underline;color:var(--soft);min-height:44px;font-size:15px}
 .tt{display:grid;gap:4px;margin:14px 0 18px}.tt div{display:flex;justify-content:space-between}.tt div:last-child{font-weight:800;font-size:22px}
 form{display:grid;gap:13px}form label{font-weight:600}form input,form textarea{display:block;width:100%;min-height:52px;border:2px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:4px;background:#fff}form textarea{min-height:78px}[aria-invalid=true]{border-color:#b00020}.hp{position:absolute;left:-9999px}
+#wait{position:absolute;inset:0;z-index:3;background:#fff;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px}
+#wait i{width:72px;height:72px;border-radius:50%;border:7px solid var(--b);border-top-color:var(--c);animation:sp .8s linear infinite}#wait b{font-size:24px;font-weight:750;font-stretch:88%}@keyframes sp{to{transform:rotate(1turn)}}
+dialog.ty{width:100%;background:var(--b)}dialog.ty .dh{display:none}dialog.ty .db{padding:0 0 48px}
+#done:focus{outline:none}.hero{background:var(--c);color:#fff;text-align:center;padding:38px 20px 92px}.hero svg{width:76px;height:76px;margin-bottom:12px}.hero h2{font-size:clamp(32px,6vw,46px)}.hero p{margin:8px auto 0;font-size:18px}
+.hero path{stroke-dasharray:40;animation:dr .5s .15s ease-out backwards}@keyframes dr{from{stroke-dashoffset:40}}
+.sum{width:min(960px,100% - 28px);margin:-62px auto 0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.sum>div{background:#fff;border-radius:14px;padding:22px}.sum h3{font-size:22px;margin-bottom:6px}
+.it{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.it img{width:96px;height:120px;object-fit:cover;object-position:50% 0;border-radius:10px;background:var(--b)}.it b{font-size:19px;line-height:1.2}.it span{display:block;color:var(--soft)}
+.no{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;border-bottom:1px solid var(--line);padding-bottom:12px}.sum .tt{margin:14px 0 0}.sum .tt div:last-child{border-top:1px solid var(--line);padding-top:10px;margin-top:6px;color:var(--c)}
+.sum ol{margin:12px 0 0;padding-left:22px;display:grid;gap:10px}.sum li::marker{font-weight:800;color:var(--c)}.adr{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;overflow-wrap:anywhere}.sum .btn{width:100%;margin-top:20px}
+@media(max-width:700px){.sum{grid-template-columns:minmax(0,1fr)}.sum>div{padding:18px}.it{grid-template-columns:80px minmax(0,1fr) auto;gap:12px}.it img{width:80px;height:100px}}
 </style>
 <div id="bar"><div class="w"><img id="bimg" data-pic="skin-1" alt=""><div class="t"><span>Full body shaper<br></span><b data-t="price"></b></div><button class="btn o" type="button" data-a="cart"><svg class="i"><use href="#cart"/></svg>Add to cart</button><button class="btn" type="button" data-a="buy"><svg class="i"><use href="#bolt"/></svg>Buy now</button></div></div>
 <div id="toast" role="status"><img data-pic="skin-1" alt=""><p id="tm"></p><button type="button" id="tx" aria-label="Close">×</button></div>
-<dialog id="dr" aria-labelledby="dt"><div class="dh"><h3 id="dt" style="font-size:26px">Aap ka cart</h3><button type="button" id="dx" aria-label="Close">×</button></div><div class="db"><div id="cb"><div id="lines"></div><div class="tt" id="tot"></div>
+<dialog id="dr" aria-labelledby="dt"><div id="wait" role="status" hidden><i></i><b>Aap ka order ja raha hai</b><span>Bas do second, page band na karein.</span></div><div class="dh"><h3 id="dt" style="font-size:26px">Aap ka cart</h3><button type="button" id="dx" aria-label="Close">×</button></div><div class="db"><div id="cb"><div id="lines"></div><div class="tt" id="tot"></div>
  <button class="btn" id="co" type="button" style="width:100%">Order karein</button>
  <form id="form" novalidate hidden>
   <div><label for="fn">Poora naam</label><input id="fn" autocomplete="name"><p class="er" id="efn"></p></div>
@@ -216,9 +226,15 @@ A('[data-t]').forEach(e=>{const v=T[e.dataset.t];e.textContent=v;if(!v)e.hidden=
 $('pv').hidden=!STORE.preview;
 const sold=(c,s)=>(STORE.soldOut[c]||[]).includes(s);
 
-function shot(i){const n=P[S.c].img[i];$('main').src=src(n);$('main').alt=`Full body shaper in ${S.c.toLowerCase()}, photo ${i+1}`;$('main').style.objectFit=n==='flat'?'contain':'';document.querySelector('.stage').classList.toggle('alt',i>0);A('#th button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+let cur=-1;
+function mark(i){if(i===cur)return;cur=i;const n=P[S.c].img.length;document.querySelector('.stage').classList.toggle('alt',i>0);$('cnt').textContent=`${i+1}/${n}`;$('pv1').disabled=i<1;$('nx1').disabled=i>=n-1;
+ A('#th button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);if(k===i)$('th').scrollTo({left:b.offsetLeft-$('th').offsetLeft-120,behavior:'smooth'})})}
+function shot(i,jump){const R=$('rail');R.scrollTo({left:i*R.clientWidth,behavior:jump||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});if(jump)mark(i)}
+$('rail').onscroll=()=>{const R=$('rail');mark(Math.max(0,Math.min(P[S.c].img.length-1,Math.round(R.scrollLeft/R.clientWidth))))};
+$('pv1').onclick=()=>shot(cur-1);$('nx1').onclick=()=>shot(cur+1);
+addEventListener('resize',()=>{const i=cur;$('rail').scrollTo({left:i*$('rail').clientWidth,behavior:'instant'})});
 function color(c){S.c=c;if(sold(c,S.s))S.s='';
- $('th').innerHTML=P[c].img.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${src(n)}" alt=""></button>`).join('');shot(0);$('bimg').src=src(P[c].img[0]);
+ $('th').innerHTML=P[c].img.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Photo ${i+1}"><img src="${src(n)}" alt=""></button>`).join('');$('rail').innerHTML=P[c].img.map((n,i)=>`<img src="${src(n)}" alt="Full body shaper, ${c}, photo ${i+1}" draggable="false"${n==='flat'?' class="ct"':''}>`).join('');cur=-1;shot(0,true);$('bimg').src=src(P[c].img[0]);
  $('cname').textContent=c;A('#cols input').forEach(x=>x.checked=x.value===c);sizes()}
 function sizes(){$('sizes').innerHTML=Object.keys(SZ).map(s=>`<label><input type="radio" name="size" value="${s}" ${S.s===s?'checked':''} ${sold(S.c,s)?'disabled':''}><span>${s}</span></label>`).join('');$('sname').textContent=S.s||'apna size chunein'}
 function size(s){S.s=s;$('sname').textContent=s;$('serr').textContent='';A('#sizes input').forEach(x=>x.checked=x.value===s)}
@@ -253,7 +269,7 @@ function cart(){save();const n=pcs();$('cn').textContent=n;$('cartb').setAttribu
  $('lines').innerHTML=S.cart.map((l,i)=>`<div class="ln"><img src="${src(P[l.c].img[0])}" alt=""><div><b>${l.c}, ${l.s}</b><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="One less">−</button><output>${l.q}</output><button type="button" data-i="${i}" data-d="1" aria-label="One more">+</button></div></div><div style="text-align:right"><b>${rs(l.q*STORE.price)}</b><br><button type="button" class="rm" data-i="${i}" data-d="0">Hatayein</button></div></div>`).join('');
  $('tot').innerHTML=`<div><span>Piece</span><span>${rs(n*STORE.price)}</span></div>${sub(n)<n*STORE.price?`<div style="color:var(--c);font-weight:600"><span>2 piece ki bachat</span><span>− ${rs(n*STORE.price-sub(n))}</span></div>`:''}<div><span>Delivery</span><span>${STORE.delivery?rs(STORE.delivery):'Muft'}</span></div><div><span>Cash dena hai</span><span>${rs(total())}</span></div>`}
 $('lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d,l=S.cart[i];l.q=d?Math.min(10,l.q+d):0;if(l.q<1)S.cart.splice(i,1);cart()};
-function open(form){$('done').hidden=true;$('dt').textContent=form?'Aap ka order':'Aap ka cart';$('form').hidden=!form;$('co').hidden=form;cart();hide();if(!$('dr').open)$('dr').showModal();$('dr').scrollTop=0;if(form&&pcs())track('InitiateCheckout')}
+function open(form){$('dr').classList.remove('ty');$('done').hidden=true;$('dt').textContent=form?'Aap ka order':'Aap ka cart';$('form').hidden=!form;$('co').hidden=form;cart();hide();if(!$('dr').open)$('dr').showModal();$('dr').scrollTop=0;if(form&&pcs())track('InitiateCheckout')}
 function add(){if(!S.s){$('serr').textContent='Pehle apna size chunein.';$('sizes').scrollIntoView({block:'center'});const f=$('sizes').querySelector('input:not(:disabled)');if(f)f.focus({preventScroll:true});return false}
  const l=S.cart.find(l=>l.c===S.c&&l.s===S.s);l?l.q=Math.min(10,l.q+S.q):S.cart.push({c:S.c,s:S.s,q:S.q});qty(1);track('AddToCart');return true}
 A('[data-a]').forEach(b=>b.onclick=()=>{const buy=b.dataset.a==='buy';
@@ -262,7 +278,7 @@ A('[data-a]').forEach(b=>b.onclick=()=>{const buy=b.dataset.a==='buy';
 if(STORE.pairPrice&&STORE.pairPrice<2*STORE.price){$('pair').hidden=false;$('pair').innerHTML=`<b>2 piece lein, ${rs(STORE.pairPrice)}</b>Skin + Black, aik hi delivery. ${rs(2*STORE.price-STORE.pairPrice)} ki bachat.`;
  $('pair').onclick=()=>{const other=Object.keys(P).find(c=>c!==S.c);if(S.s&&sold(other,S.s)){$('serr').textContent=`${S.s} ${other} mein khatam hai.`;return}
   qty(1);if(!add())return;const l=S.cart.find(l=>l.c===other&&l.s===S.s);l?l.q=Math.min(10,l.q+1):S.cart.push({c:other,s:S.s,q:1});open(true)}}
-$('cartb').onclick=()=>open(false);$('co').onclick=()=>open(true);$('dx').onclick=()=>$('dr').close();$('dr').onclick=e=>{if(e.target===$('dr'))$('dr').close()};
+$('cartb').onclick=()=>open(false);$('co').onclick=()=>open(true);$('dx').onclick=()=>$('dr').close();$('dr').onclose=()=>{$('dr').classList.remove('ty');$('done').hidden=true};$('dr').onclick=e=>{if(e.target===$('dr'))$('dr').close()};
 
 /* order */
 let oid='',busy=false;
@@ -277,13 +293,19 @@ $('form').onsubmit=async e=>{e.preventDefault();if(busy||!pcs())return;$('eform'
  const bad=Object.keys(R).filter(i=>!check(i));if(bad.length){$(bad[0]).focus();return}if($('site').value)return;
  oid=oid||'NZ'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
  const o={id:oid,name:$('fn').value.trim(),phone:phone($('fp').value),city:$('fc').value.trim(),address:$('fa').value.trim(),landmark:$('fl').value.trim(),product:'Full Body Shaper - '+(S.cart.length===1?`${S.cart[0].c}, ${S.cart[0].s}`:items()),qty:pcs(),delivery:STORE.delivery,total:total(),source:new URLSearchParams(location.search).get('utm_source')||location.hostname};
- if(!STORE.orderUrl){if(STORE.whatsapp){$('eform').textContent='Aik kaam baqi hai: order WhatsApp par bhej dein.';$('wa').href=wa(o);$('wa').hidden=false}else $('eform').textContent='Preview: form theek chal raha hai, lekin ye order kahin nahi gaya.';return}
- busy=true;$('send').textContent='Order ja raha hai…';
- try{const r=await fetch(STORE.orderUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});if(!(await r.json()).ok)throw 0;
-  track('Purchase',o.id);$('done').innerHTML=`<h3 style="font-size:30px;margin-bottom:12px">Order ho gaya</h3><p>Shukriya, ${esc(o.name)}. Aap ka order number <b>${o.id}</b> hai.</p><p style="margin-top:12px">${esc(items())}<br>Cash dena hai: <b>${rs(o.total)}</b></p><p style="margin-top:12px">Confirm karne ke liye hum ${o.phone} par call karenge.</p>`;
-  $('dt').textContent='Shukriya';$('done').hidden=false;S.cart=[];$('form').reset();oid='';cart();$('done').focus()}
- catch(_){$('eform').textContent='Order nahi gaya. Internet dekh kar dobara Place order dabayein.';if(STORE.whatsapp){$('wa').href=wa(o);$('wa').hidden=false}}
- busy=false;$('send').textContent='Place order'};
+ if(!STORE.orderUrl&&!STORE.preview){$('eform').textContent='Order abhi nahi ja sakta.';if(STORE.whatsapp){$('eform').textContent='Aik kaam baqi hai: order WhatsApp par bhej dein.';$('wa').href=wa(o);$('wa').hidden=false}return}
+ busy=true;$('dr').scrollTop=0;$('wait').hidden=false;
+ const pause=new Promise(f=>setTimeout(f,1500));
+ try{if(STORE.orderUrl){const r=await fetch(STORE.orderUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});if(!(await r.json()).ok)throw 0;track('Purchase',o.id)}
+  await pause;thanks(o)}
+ catch(_){$('eform').textContent='Order nahi gaya. Internet dekh kar dobara Place order dabayein.';if(STORE.whatsapp){$('wa').href=wa(o);$('wa').hidden=false}$('wait').hidden=true;$('send').scrollIntoView({block:'center'})}
+ $('wait').hidden=true;busy=false};
+function thanks(o){const n=pcs(),save=n*STORE.price-sub(n);
+ $('done').innerHTML=`<div class="hero"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="m14 25 7 7 13-15"/></svg><h2>Order mil gaya</h2><p>Shukriya, ${esc(o.name)}. ${STORE.orderUrl?'Ab bas WhatsApp par Confirm karna baqi hai.':'Ye preview hai, asal mein koi order nahi gaya.'}</p></div>
+ <div class="sum"><div><div class="no"><span>Order number</span><b>${o.id}</b></div>${S.cart.map(l=>`<div class="it"><img src="${src(P[l.c].img[0])}" alt="${l.c} full body shaper"><div><b>Full body shaper</b><span>${l.c}, size ${l.s}</span><span>${l.q} piece</span></div><b>${rs(l.q*STORE.price)}</b></div>`).join('')}
+ <div class="tt"><div><span>${n} piece</span><span>${rs(n*STORE.price)}</span></div>${save>0?`<div><span>Bachat</span><span>− ${rs(save)}</span></div>`:''}<div><span>Delivery</span><span>${STORE.delivery?rs(STORE.delivery):'Muft'}</span></div><div><span>Cash dena hai</span><span>${rs(o.total)}</span></div></div></div>
+ <div><h3>Ab kya hoga</h3><ol><li>${o.phone} par WhatsApp message aayega. Us mein <b>Confirm</b> dabayein.</li><li>Confirm hote hi parcel tayyar hoga.</li><li>${STORE.days} din mein parcel aap ke ghar.</li></ol><div class="adr"><h3>Yahan pohanchega</h3><p>${esc(o.name)}<br>${esc(o.address)}${o.landmark?', '+esc(o.landmark):''}<br>${esc(o.city)}</p></div><button class="btn" type="button" id="bk">Wapas store par</button></div></div>`;
+ if(!$('dr').open)$('dr').showModal();$('dr').classList.add('ty');$('dt').textContent='Order mil gaya';$('done').hidden=false;S.cart=[];$('form').reset();oid='';cart();$('bk').onclick=()=>$('dr').close();$('dr').scrollTop=0;$('done').focus({preventScroll:true})}
 
 /* "abhi order hua": sirf asli orders, Google Sheet se (Code.gs ka doGet). Order na ho to kuch nahi dikhta. */
 let feed=[],fi=0,off=false;const hide=()=>$('toast').classList.remove('on');
